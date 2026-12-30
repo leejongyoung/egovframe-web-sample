@@ -20,7 +20,7 @@ jobs:
     steps:
     - uses: actions/checkout@v5
       with:
-        ref: 6cb00fb6ea5d866105843b0bcf8581b2db4d9a13
+        ref: 8187f148065e7871dc03ad0593611d0e1b906b8c
         persist-credentials: false
     - name: Set up JDK ${{ matrix.java }}
       uses: actions/setup-java@v5
@@ -30,18 +30,37 @@ jobs:
         cache: maven
     - name: Build and test with Maven
       run: mvn -B -ntp verify -DfailIfNoTests=true
-    - name: Serve the same WAR on Tomcat 10.1 with Temurin 17, 21 and 25
+    - uses: actions/checkout@v5
+      if: matrix.java == 17
+      with:
+        ref: 6e2493d4854118c4e36887424a53c361cc6a77f5
+        path: baseline
+        persist-credentials: false
+    - name: Record original teardown behavior without a running server
+      if: matrix.java == 17
+      working-directory: baseline
       run: |
-        for jdk in 17 21 25; do
-          docker run -d --name sample -p 127.0.0.1:8080:8080 \
-            -v "$(realpath target/*.war):/usr/local/tomcat/webapps/ROOT.war:ro" \
-            "tomcat:10.1-jdk$jdk-temurin"
-          curl --retry 10 --retry-all-errors --retry-delay 3 -fsS --max-time 45 \
-            http://127.0.0.1:8080/ -o page.html
-          grep -Eq 'SAMPLE-[0-9]{5}' page.html
-          grep -Fq 'Runtime Environment' page.html
-          echo "Build ${{ matrix.java }} -> runtime $jdk: sample data rendered"
-          docker rm -f sample
-        done
-    - if: failure()
-      run: docker logs sample
+        xvfb-run -a mvn -B -ntp -Dtest=TestEgovSampleControllerTestSelenium \
+          -Dwebdriver.chrome.logfile="$RUNNER_TEMP/before.log" test
+        grep -q 'RESPONSE InitSession' "$RUNNER_TEMP/before.log"
+        echo "Baseline Quit responses: $(grep -c 'RESPONSE Quit' "$RUNNER_TEMP/before.log")"
+    - name: Check teardown on skipped registration
+      run: |
+        mvn -B -ntp -Dtest=TestEgovSampleControllerTestSelenium \
+          -Dwebdriver.chrome.logfile="$RUNNER_TEMP/offline.log" test
+        grep -q 'skipped="1"' target/surefire-reports/TEST-*Selenium.xml
+        grep -q 'RESPONSE Quit' "$RUNNER_TEMP/offline.log"
+        echo 'Chrome closed after skipped test'
+    - name: Check registration on Tomcat 10.1 and teardown
+      run: |
+        docker run -d --name sample -p 127.0.0.1:8080:8080 \
+          -v "$(realpath target/*.war):/usr/local/tomcat/webapps/egovframe-web-sample.war:ro" \
+          "tomcat:10.1-jdk${{ matrix.java }}-temurin"
+        curl --retry 15 --retry-all-errors --retry-delay 2 -fsS --max-time 45 \
+          http://127.0.0.1:8080/egovframe-web-sample/ -o page.html
+        grep -Fq 'sample-list-table' page.html
+        mvn -B -ntp -Dtest=TestEgovSampleControllerTestSelenium \
+          -Dwebdriver.chrome.logfile="$RUNNER_TEMP/live.log" test
+        grep -q 'skipped="0"' target/surefire-reports/TEST-*Selenium.xml
+        grep -q 'RESPONSE Quit' "$RUNNER_TEMP/live.log"
+        echo 'Chrome closed after successful registration'
