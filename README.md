@@ -2,7 +2,7 @@
 
 [![eGovFrame](https://img.shields.io/badge/eGovFrame-5.1.0-134F8C?labelColor=white&logo=data:image/svg%2Bxml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxNzMuMjgyIDE3My4yODIiPjxwYXRoIGZpbGw9IiNmZmYiIGQ9Ik0xNzMuMjgyIDg2LjY1YzAgNDcuODQ0LTM4Ljc5NCA4Ni42MzItODYuNjQ2IDg2LjYzMkMzOC43OTkgMTczLjI4MiAwIDEzNC40OTQgMCA4Ni42NSAwIDM4Ljc4OCAzOC43OTkgMCA4Ni42MzYgMGM0Ny44NTIgMCA4Ni42NDYgMzguNzg4IDg2LjY0NiA4Ni42NSIvPjxwYXRoIGZpbGw9IiMwMDM3NjQiIGQ9Ik0xMjcuMzg5IDgwLjU5OGMtMTMuNzkxLTkuMzY1LTMxLjQzOS01LjU0Mi00MC43MTcgOC41MzMtNy43MiAxMS43NjctMTkuNDA1IDEzLjIzNS0yMy45MDYgMTMuMjM1LTE0Ljc1MSAwLTI0LjgyNC0xMC4zNjctMjcuODE4LTIxLjA5NWgtLjAxYy0uMDM5LS4xMDgtLjA1OS0uMi0uMDktLjMwNy0uMDI1LS4xMi0uMDU2LS4yMzMtLjA4OS0uMzY2LTEuMTc3LTQuNDY3LTEuNDY3LTYuNjA5LTEuNDY3LTExLjM2OCAwLTI1LjY1IDI2LjMyMS01NC4yMTMgNjQuMjE1LTU0LjIxMyAzOC44MjkgMCA2MS4wNSAyOS41NDUgNjYuNzggNDUuOTc5LS4xMDctLjI5NS0uMjA5LS41ODEtLjI5MS0uODc3LTExLjAxNS0zMi4xMjUtNDEuNDc0LTU1LjIxNi03Ny4zNTctNTUuMjE2LTQ1LjEzIDAtODEuNzI5IDM2LjU5LTgxLjcyOSA4MS43MzkgMCA0MC4zNTEgMjkuMTA4IDc0Ljg5MSA2OS40NzkgNzQuODkxIDMyLjE5NyAwIDUzLjg0Mi0xOC4wNTIgNjMuNzU3LTQyLjkzIDUuNDUtMTMuNjE0IDEuNTk1LTI5LjYwNS0xMC43NTctMzguMDA1Ii8%2BPHBhdGggZmlsbD0iI2U0MDMyZSIgZD0iTTE2NC43ODggNjIuNTg5Yy00Ljc3Ny0xNi4wMjYtMjcuMTUzLTQ3LjU3MS02Ny4yODItNDcuNTcxLTM3Ljg5NCAwLTY0LjIxNCAyOC41NjMtNjQuMjE0IDU0LjIxMiAwIDQuNzU5LjI5IDYuOTAxIDEuNDY2IDExLjM2OC0uNDg5LTEuOTUxLS43NC0zLjkwOC0uNzQtNS44MjMgMC0yNi43MjEgMjYuNzQxLTQ1LjIyNyA1NC4yNDgtNDUuMjI3IDM3LjIxOCAwIDY3LjM4OCAzMC4xNzQgNjcuMzg4IDY3LjM5IDAgMjkuMTczLTE2Ljc4NSA1NC40MzctNDEuMTc5IDY2LjU2NXYuMDIzYzMxLjQ1NS0xMS4zOTEgNTMuOTA4LTQxLjUxMiA1My45MDgtNzYuODg0IDAtOC4zNzgtMS4xMjctMTUuNzU5LTMuNTk1LTI0LjA1MyIvPjwvc3ZnPg%3D%3D)](https://www.egovframe.go.kr)
 [![Java](https://img.shields.io/badge/Java-17-007396?logo=openjdk&logoColor=white)](https://openjdk.org/)
-[![Spring Framework](https://img.shields.io/badge/Spring%20Framework-6.2.19--egov.2-6DB33F?logo=spring&logoColor=white)](https://spring.io/projects/spring-framework)
+[![Spring Framework](https://img.shields.io/badge/Spring%20Framework-7.1.1-6DB33F?logo=spring&logoColor=white)](https://spring.io/projects/spring-framework)
 [![KRDS](https://img.shields.io/badge/KRDS-HTML%20Component%20Kit-256EF4)](https://github.com/KRDS-uiux/krds-uiux)
 [![jQuery](https://img.shields.io/badge/jQuery-3.7.1-0769AD?logo=jquery&logoColor=white)](https://jquery.com/)
 [![maven](https://img.shields.io/badge/Maven-C71A36?logo=apache-maven&logoColor=white)](https://maven.apache.org/)
@@ -15,11 +15,12 @@
 | 항목 | 버전 |
 | :--- | :--- |
 | JDK | 17 |
-| Jakarta EE | 9 |
-| Servlet | 5.0 |
-| WAS | Tomcat 10.0 |
-| Spring Framework | 6.2.19-egov.2 |
-| eGovFrame Parent | egovframe-web-config-parent 5.1.0 |
+| Jakarta EE | 11 |
+| Servlet | 6.1 |
+| WAS | Tomcat 11 |
+| Spring Framework | 7.1.1 (기본) / 7.0.12 |
+| Spring Boot BOM | 4.2.1 (기본) / 4.1.4 |
+| eGovFrame 실행환경 | 5.1.0 |
 | View | JSP / JSTL |
 | UI | KRDS HTML Component Kit (PC 표형 목록 · 모바일 구조화 목록) / jQuery 3.7.1 |
 | DB | HSQLDB 2.7.4 (내장 메모리 DB, 기동 시 `DATABASE/hsql` 의 DDL · 데이터 실행) |
@@ -63,7 +64,7 @@ DATABASE/<dbms>                            DBMS 별 DDL · 데이터 스크립�
 
 ### IDE (eGovFrame 개발환경)
 
-1. eclipse 하단의 Servers 탭을 클릭하고, 마우스 우클릭하여 **New > Server** 를 선택하여 Tomcat 10.0 서버를 설치한다.
+1. eclipse 하단의 Servers 탭을 클릭하고, 마우스 우클릭하여 **New > Server** 를 선택하여 Tomcat 11 서버를 설치한다.
 2. 실행할 프로젝트(`egovframe-web-sample`)를 마우스 우클릭하고 **Run As > Run on Server** 를 선택한다.
 
 ### CLI (Maven)
@@ -72,7 +73,7 @@ DATABASE/<dbms>                            DBMS 별 DDL · 데이터 스크립�
 mvn clean package
 ```
 
-`target/egovframe-web-sample-5.1.0.war` 를 Tomcat 10.0 의 `webapps/egovframe-web-sample.war` 로 복사한 뒤 Tomcat 을 기동한다.
+`target/egovframe-web-sample-5.1.0.war` 를 Tomcat 11 의 `webapps/egovframe-web-sample.war` 로 복사한 뒤 Tomcat 을 기동한다.
 
 ### 구동 후 확인
 
@@ -80,12 +81,16 @@ mvn clean package
 
 ## 빌드 및 테스트
 
+이 포크에서는 JDK 17·21·25에서 Java 17 대상으로 빌드합니다. Spring Boot BOM은 의존성 버전 관리에만 사용하며, 이 조합은 공식 지원을 뜻하지 않습니다.
+
 ```bash
-mvn clean package
+mvn -B -ntp -Dspring-boot.version=4.2.1 verify
+mvn -B -ntp -Dspring-boot.version=4.1.4 verify
 ```
 
 - 빌드 결과물 : `target/egovframe-web-sample-5.1.0.war`
-- 단위 테스트(서비스 · 매퍼 · MockMvc · 보안 · JSP 검증)가 패키징 시 함께 실행됩니다. 생략하려면 `-DskipTests` 를 사용합니다.
+- 단위 테스트(서비스 · 매퍼 · MockMvc · 보안 · JSP 검증)가 패키징 시 함께 실행됩니다.
+- CI에서는 WAR를 외장 Tomcat 11에 배포하고 목록 조회와 Chrome 게시글 등록을 확인합니다.
 
 ## 주요 설정
 
@@ -154,7 +159,7 @@ kubectl apply -f k8s/
 
 | 파일 | 설명 |
 | :--- | :--- |
-| `Dockerfile` | Maven 빌드 → Tomcat 10.0(JDK 17) 실행 이미지 (멀티 스테이지, UID/GID 1000 non-root, HEALTHCHECK) |
+| `Dockerfile` | Maven 빌드 → Tomcat 11(JDK 17) 실행 이미지 (멀티 스테이지, UID/GID 1000 non-root, HEALTHCHECK) |
 | `docker-compose.yml` | 로컬 단일 컨테이너 실행 (서비스 `app`, 컨테이너 `egovframe-web-sample`, 8080 포트) |
 | `k8s/deployment.yml` | Deployment (`egovframe-web-sample`, readiness/liveness 프로브, non-root) |
 | `k8s/service.yml` | NodePort Service (`egovframe-web-sample:8080`, nodePort `30080`) |

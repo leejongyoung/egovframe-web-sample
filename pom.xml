@@ -17,32 +17,56 @@
 		</license>
 	</licenses>
 
-	<!-- eGovFramework Web Parent 설정 -->
-	<parent>
-		<groupId>org.egovframe.web</groupId>
-		<artifactId>egovframe-web-config-parent</artifactId>
-		<version>5.1.0</version>
-	</parent>
-
-	<!-- Jakarta EE 9 / Servlet 5.0 라이브러리 버전은 Parent(egovframe-web-config-parent)에서 관리 -->
 	<properties>
 		<java.version>17</java.version>
-		<!-- 테스트 전용 Servlet API 버전 (Spring 6 MockMvc 가 Servlet 6.0 참조) -->
-		<test.jakarta.servlet-api.version>6.0.0</test.jakarta.servlet-api.version>
-		<!-- RTE BOM 이 관리하지 않는 테스트 라이브러리 버전 -->
-		<assertj.version>3.27.7</assertj.version>
+		<maven.compiler.release>${java.version}</maven.compiler.release>
+		<maven.compiler.parameters>true</maven.compiler.parameters>
+		<project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
+		<spring-boot.version>4.2.1</spring-boot.version>
+		<egovframe.rte.version>5.1.0</egovframe.rte.version>
 	</properties>
+
+	<dependencyManagement>
+		<dependencies>
+			<!-- Spring과 Jakarta 의존성은 실행환경 5.1보다 Boot BOM을 우선 적용 -->
+			<dependency>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-dependencies</artifactId>
+				<version>${spring-boot.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+			<dependency>
+				<groupId>org.egovframe.rte</groupId>
+				<artifactId>egovframe-rte-root</artifactId>
+				<version>${egovframe.rte.version}</version>
+				<type>pom</type>
+				<scope>import</scope>
+			</dependency>
+			<dependency>
+				<groupId>org.mybatis</groupId>
+				<artifactId>mybatis-spring</artifactId>
+				<version>4.1.0</version>
+			</dependency>
+			<!-- Spring 7의 Commons Logging과 같은 클래스를 제공하는 브리지 제외 -->
+			<dependency>
+				<groupId>org.egovframe.rte</groupId>
+				<artifactId>egovframe-rte-fdl-logging</artifactId>
+				<version>${egovframe.rte.version}</version>
+				<exclusions>
+					<exclusion>
+						<groupId>org.slf4j</groupId>
+						<artifactId>jcl-over-slf4j</artifactId>
+					</exclusion>
+				</exclusions>
+			</dependency>
+		</dependencies>
+	</dependencyManagement>
 
 	<repositories>
 		<repository>
-			<id>mvn2s</id>
-			<url>https://repo1.maven.org/maven2/</url>
-			<releases>
-				<enabled>true</enabled>
-			</releases>
-			<snapshots>
-				<enabled>true</enabled>
-			</snapshots>
+			<id>central</id>
+			<url>https://repo.maven.apache.org/maven2/</url>
 		</repository>
 		<repository>
 			<id>egovframe</id>
@@ -63,14 +87,13 @@
 
 	<dependencies>
 		<!-- 표준프레임워크 실행환경 -->
-		<!-- commons-logging 제외 : jcl-over-slf4j(ptl-mvc 전이 의존성)와 클래스 중복 -->
 		<dependency>
 			<groupId>org.egovframe.rte</groupId>
 			<artifactId>egovframe-rte-ptl-mvc</artifactId>
 			<exclusions>
 				<exclusion>
-					<groupId>commons-logging</groupId>
-					<artifactId>commons-logging</artifactId>
+					<groupId>org.slf4j</groupId>
+					<artifactId>jcl-over-slf4j</artifactId>
 				</exclusion>
 			</exclusions>
 		</dependency>
@@ -85,34 +108,43 @@
 		<dependency>
 			<groupId>org.egovframe.rte</groupId>
 			<artifactId>egovframe-rte-fdl-property</artifactId>
-			<exclusions>
-				<exclusion>
-					<groupId>commons-logging</groupId>
-					<artifactId>commons-logging</artifactId>
-				</exclusion>
-			</exclusions>
 		</dependency>
-		<!-- SampleVO 의 @EgovNullCheck 검증 어노테이션 -->
 		<dependency>
 			<groupId>org.egovframe.rte</groupId>
 			<artifactId>egovframe-rte-ptl-reactive</artifactId>
+			<!-- @EgovNullCheck만 사용하므로 WebFlux, Jackson 2 등 전이 의존성 제외 -->
+			<exclusions>
+				<exclusion>
+					<groupId>*</groupId>
+					<artifactId>*</artifactId>
+				</exclusion>
+			</exclusions>
 		</dependency>
 
 		<!-- Jakarta -->
 		<dependency>
 			<groupId>jakarta.servlet</groupId>
 			<artifactId>jakarta.servlet-api</artifactId>
+			<scope>provided</scope>
 		</dependency>
 		<!-- JSP 구문을 지원하기 위한 표준 사양 -->
 		<dependency>
 			<groupId>jakarta.servlet.jsp</groupId>
 			<artifactId>jakarta.servlet.jsp-api</artifactId>
+			<version>4.0.0</version>
 			<scope>provided</scope>
 		</dependency>
 		<!-- JSTL 태그의 표준 사양 -->
 		<dependency>
 			<groupId>jakarta.servlet.jsp.jstl</groupId>
 			<artifactId>jakarta.servlet.jsp.jstl-api</artifactId>
+			<!-- EL은 Tomcat이 제공 -->
+			<exclusions>
+				<exclusion>
+					<groupId>jakarta.el</groupId>
+					<artifactId>jakarta.el-api</artifactId>
+				</exclusion>
+			</exclusions>
 		</dependency>
 		<!-- JSTL 구현체 -->
 		<dependency>
@@ -134,6 +166,7 @@
 		<dependency>
 			<groupId>org.hsqldb</groupId>
 			<artifactId>hsqldb</artifactId>
+			<version>2.7.4</version>
 			<scope>runtime</scope>
 		</dependency>
 
@@ -146,7 +179,7 @@
 		<!-- 테스트 -->
 		<dependency>
 			<groupId>org.junit.jupiter</groupId>
-			<artifactId>junit-jupiter-api</artifactId>
+			<artifactId>junit-jupiter</artifactId>
 			<scope>test</scope>
 		</dependency>
 		<dependency>
@@ -160,10 +193,10 @@
 			<scope>test</scope>
 		</dependency>
 
-		<!-- Jakarta EL 4.0 구현체 : 테스트용 (운영은 Tomcat 이 제공) -->
+		<!-- 테스트에서도 외장 Tomcat 11과 같은 EL 구현체 사용 -->
 		<dependency>
-			<groupId>org.glassfish</groupId>
-			<artifactId>jakarta.el</artifactId>
+			<groupId>org.apache.tomcat.embed</groupId>
+			<artifactId>tomcat-embed-el</artifactId>
 			<scope>test</scope>
 		</dependency>
 		<!-- MockMvc ResultMatcher 컴파일용 -->
@@ -175,7 +208,6 @@
 		<dependency>
 			<groupId>org.assertj</groupId>
 			<artifactId>assertj-core</artifactId>
-			<version>${assertj.version}</version>
 			<scope>test</scope>
 		</dependency>
 
@@ -200,10 +232,8 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-compiler-plugin</artifactId>
-				<!-- release(${java.version})는 Parent 에서 설정 -->
+				<version>3.16.0</version>
 				<configuration>
-					<!-- annotationProcessorPaths 의 버전을 dependencyManagement(RTE BOM)에서 가져옴 -->
-					<annotationProcessorPathsUseDepMgmt>true</annotationProcessorPathsUseDepMgmt>
 					<annotationProcessorPaths>
 						<path>
 							<groupId>org.projectlombok</groupId>
@@ -215,6 +245,7 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-war-plugin</artifactId>
+				<version>3.5.1</version>
 				<configuration>
 					<failOnMissingWebXml>false</failOnMissingWebXml>
 				</configuration>
@@ -223,11 +254,13 @@
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-pmd-plugin</artifactId>
+				<version>3.28.0</version>
 			</plugin>
 			<!-- 단위 테스트 -->
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-surefire-plugin</artifactId>
+				<version>3.6.0</version>
 				<configuration>
 					<reportFormat>xml</reportFormat>
 					<excludes>
@@ -237,23 +270,13 @@
 					<includes>
 						<include>**/*Test.java</include>
 					</includes>
-					<!-- 테스트 실행만 Servlet 6.0 API 사용 (Spring 6 MockHttpServletRequest 가 참조) -->
-					<classpathDependencyExcludes>
-						<classpathDependencyExclude>jakarta.servlet:jakarta.servlet-api</classpathDependencyExclude>
-					</classpathDependencyExcludes>
-					<additionalClasspathDependencies>
-						<additionalClasspathDependency>
-							<groupId>jakarta.servlet</groupId>
-							<artifactId>jakarta.servlet-api</artifactId>
-							<version>${test.jakarta.servlet-api.version}</version>
-						</additionalClasspathDependency>
-					</additionalClasspathDependencies>
 				</configuration>
 			</plugin>
 			<!-- JavaDoc -->
 			<plugin>
 				<groupId>org.apache.maven.plugins</groupId>
 				<artifactId>maven-javadoc-plugin</artifactId>
+				<version>3.12.0</version>
 				<configuration>
 					<doclint>none</doclint>
 				</configuration>

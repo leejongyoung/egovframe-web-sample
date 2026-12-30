@@ -2,7 +2,8 @@ name: build-test
 
 on:
   push:
-    branches: [ "main", "ci/**" ]
+    branches: [ "main", "ci/**", "build/spring7-boot4-matrix" ]
+  workflow_dispatch:
   pull_request:
     branches: [ "main" ]
 
@@ -16,6 +17,7 @@ jobs:
       fail-fast: false
       matrix:
         java: [17, 21, 25]
+        boot: ["4.1.4", "4.2.1"]
 
     steps:
     - uses: actions/checkout@v5
@@ -26,4 +28,22 @@ jobs:
         distribution: 'temurin'
         cache: maven
     - name: Build and test with Maven
-      run: mvn -B -ntp verify -DfailIfNoTests=true
+      run: mvn -B -ntp -Dspring-boot.version=${{ matrix.boot }} verify -DfailIfNoTests=true
+    - name: Deploy the WAR to Tomcat 11 and register a post in Chrome
+      env:
+        TOMCAT_VERSION: "11.0.30"
+        TOMCAT_SHA512: "52d494ecbae8359a086cca3cf5c378ca1fbecd226d1faa15df9d6c43947edbdaf392e56526ab14806628f97b014063f3849f11de6df61727c1a359eb5f2feec3"
+      run: |
+        curl -fsSL "https://repo.maven.apache.org/maven2/org/apache/tomcat/tomcat/$TOMCAT_VERSION/tomcat-$TOMCAT_VERSION.tar.gz" -o target/tomcat.tar.gz
+        echo "$TOMCAT_SHA512  target/tomcat.tar.gz" | sha512sum -c -
+        tar -xzf target/tomcat.tar.gz -C "$RUNNER_TEMP" --exclude='*/webapps/*'
+        tomcat="$RUNNER_TEMP/apache-tomcat-$TOMCAT_VERSION"
+        mkdir -p "$tomcat/webapps"
+        cp target/egovframe-web-sample-*.war "$tomcat/webapps/egovframe-web-sample.war"
+        "$tomcat/bin/catalina.sh" run &
+        pid=$!
+        trap 'kill "$pid"' EXIT
+        curl -fsS --retry-connrefused --retry 30 --retry-delay 1 --max-time 20 \
+          http://127.0.0.1:8080/egovframe-web-sample/ -o target/list.html
+        grep -F 'sample-list-table' target/list.html
+        mvn -B -ntp -Dspring-boot.version=${{ matrix.boot }} -Dtest=TestEgovSampleControllerTestSelenium surefire:test
